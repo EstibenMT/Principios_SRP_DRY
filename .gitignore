@@ -1,41 +1,61 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
+# Compiled binary output
+bin/
+obj/
+out/
+*.exe
+*.dll
 *.so
 *.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
+*.pdb
 *.app
 
-# debug information files
-*.dwo
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.psess
+*.vsp
+*.vspx
+
+# IDE-related files
+.vscode/
+*.code-workspace
+.idea/
+*.sln.docstates
+*.csproj.user
+*.ncrunchproject
+
+# Build artifacts
+*.cache
+*.ilk
+*.map
+*.exp
+*.pyc
+*.log
+*.vspscc
+*.vssscc
+
+# Rider / JetBrains
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ASP.NET temp files
+.vs/
+wwwroot/node_modules/
+wwwroot/lib/
+wwwroot/dist/
+
+# Entity Framework Migrations
+Migrations/
+
+# Secrets and sensitive files
+secrets.json
+
+# Logs & Debugging
+*.tlog
+*.log
+TestResults/
+*.nupkg
+*.snupkg

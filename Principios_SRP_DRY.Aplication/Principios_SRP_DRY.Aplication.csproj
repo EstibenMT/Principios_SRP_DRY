@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Principios_SRP_DRY.Domain\Principios_SRP_DRY.Domain.csproj" />
+    <ProjectReference Include="..\Principios_SRP_DRY.Infrastructure\Principios_SRP_DRY.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Services\Handlers\" />
+  </ItemGroup>
+
+</Project>
