@@ -80,5 +80,64 @@ namespace Principios_SRP_DRY.CapaDeErrores
                       $"Orden {orderId} ahora con correo {newEmail}. Total {total}");
             // ANTIPATRÓN: duplicación → misma estructura de email repetida en 3 métodos
         }
+
+        public object? GetById(int orderId)
+        {
+            _connection.Open(); // sin using (fuga si hay excepción)
+
+            // ¡SQL Injection! (si usas concatenación en casos reales)
+            var cmd = _connection.CreateCommand();
+            cmd.CommandText = $"SELECT Email, CountryCode, CreatedAt, Tax, Status, PaidAt FROM Orders WHERE OrderId={orderId}";
+            using var r = cmd.ExecuteReader();
+            if (!r.Read())
+            {
+                _connection.Close();
+                return null;
+            }
+
+            var email = r.GetString(0);
+            var country = r.GetString(1);
+            var createdAt = r.GetDateTime(2);
+            var tax = r.GetDecimal(3);
+            var status = r.GetString(4);
+            var paidAt = r.IsDBNull(5) ? (DateTime?)null : r.GetDateTime(5);
+
+            // Cargar items (otra vez sin parámetros)
+            var items = new List<(int productId, string category, int qty, decimal price)>();
+            var itemsCmd = _connection.CreateCommand();
+            itemsCmd.CommandText = $"SELECT ProductId, Category, Quantity, Price FROM OrderItems WHERE OrderId={orderId}";
+            using (var ir = itemsCmd.ExecuteReader())
+            {
+                while (ir.Read())
+                    items.Add((ir.GetInt32(0), ir.GetString(1), ir.GetInt32(2), ir.GetDecimal(3)));
+            }
+
+            _connection.Close();
+
+            // Lógica de negocio aquí (DRY/SRP roto)
+            var subtotal = items.Sum(i => i.price * i.qty);
+            if (tax == 0)
+                tax = subtotal * 0.19m; // número mágico + recalcular aquí
+            var total = subtotal + tax;
+
+            // Enviar email aquí (acoplamiento fuerte a infra)
+            var smtp = new SmtpClient("mail.servidor.com");
+            smtp.Send("noreply@shop.com", email, "Detalle de orden", $"Orden {orderId} Total {total}");
+
+            // Devolver “DTO” improvisado
+            return new
+            {
+                Id = orderId,
+                CustomerEmail = email,
+                Country = country,
+                CreatedAt = createdAt,
+                Status = status,
+                PaidAt = paidAt,
+                Subtotal = subtotal,
+                Tax = tax,
+                Total = total,
+                Items = items.Select(i => new { i.productId, i.category, i.qty, i.price })
+            };
+        }
     }
 }

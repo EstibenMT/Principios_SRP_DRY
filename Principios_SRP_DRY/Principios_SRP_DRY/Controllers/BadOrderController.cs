@@ -38,18 +38,26 @@ public class OrdersController : ControllerBase
     }
 
     // Cancelar orden
-    [HttpDelete("cancel/{orderId}")]
-    public IActionResult CancelOrder(int orderId)
+    [HttpDelete("cancel/{Id}")]
+    public IActionResult CancelOrder(int Id)
     {
-        _orderManager.CancelOrder(orderId);
-        return Ok($"Orden {orderId} cancelada");
+        _orderManager.CancelOrder(Id);
+        return Ok($"Orden {Id} cancelada");
     }
 
     // Actualizar correo
-    [HttpPut("update-email/{orderId}")]
+    [HttpPut("update-email/{Id}")]
     public IActionResult UpdateOrderEmail(int orderId, string newEmail)
     {
         _orderManager.UpdateOrderEmail(orderId, newEmail);
         return Ok($"Orden {orderId} actualizada con nuevo correo: {newEmail}");
+    }
+
+    [HttpGet("{id:int}")]
+    public IActionResult GetByIdV2(int id)
+    {
+        var result = _orderManager.GetById(id); // devuelve object “armado” adentro
+        if (result is null) return NotFound();
+        return Ok(result);
     }
 }

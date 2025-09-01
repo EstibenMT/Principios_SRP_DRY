@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Principios_SRP_DRY.Domain\Principios_SRP_DRY.Domain.csproj" />
+    <ProjectReference Include="..\Principios_SRP_DRY.Aplication\Principios_SRP_DRY.Aplication.csproj" />
   </ItemGroup>
 
 </Project>

@@ -8,11 +8,15 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Principios_SRP_DRY.Domain\Principios_SRP_DRY.Domain.csproj" />
-    <ProjectReference Include="..\Principios_SRP_DRY.Infrastructure\Principios_SRP_DRY.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Services\Handlers\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
   </ItemGroup>
 
 </Project>
