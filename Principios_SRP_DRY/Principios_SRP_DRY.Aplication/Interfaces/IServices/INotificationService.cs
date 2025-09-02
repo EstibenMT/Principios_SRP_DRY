@@ -12,5 +12,6 @@ namespace Principios_SRP_DRY.Aplication.Interfaces.IServices
         Task SendOrderCreatedAsync(Order order);
         Task SendOrderCancelledAsync(int orderId);
         Task SendOrderEmailUpdatedAsync(int orderId, string newEmail);
+        Task SendCouponAppliedAsync(string to, string code, decimal subtotal, decimal total);
     }
 }

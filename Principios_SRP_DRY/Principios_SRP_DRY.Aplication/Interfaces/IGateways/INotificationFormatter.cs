@@ -12,5 +12,6 @@ namespace Principios_SRP_DRY.Aplication.Interfaces.IGateways
         (string subject, string body) OrderCreated(Order order);
         (string subject, string body) OrderCancelled(int orderId);
         (string subject, string body) OrderEmailUpdated(int orderId, string newEmail);
+        (string subject, string body) CouponApplied(string code, decimal subtotal, decimal total);
     }
 }

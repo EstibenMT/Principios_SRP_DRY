@@ -14,5 +14,8 @@ namespace Principios_SRP_DRY.Infrastructure.Email
 
         public (string subject, string body) OrderEmailUpdated(int orderId, string newEmail)
             => ("Correo de orden actualizado", $"Orden {orderId} ahora está asociada al correo {newEmail}");
+
+        public (string subject, string body) CouponApplied(string code, decimal subtotal, decimal total)
+            => ($"Cupón {code} aplicado", $"Subtotal: {subtotal}\nTotal con descuento: {total}");
     }
 }

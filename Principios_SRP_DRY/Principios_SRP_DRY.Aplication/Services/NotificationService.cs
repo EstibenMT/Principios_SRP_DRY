@@ -35,5 +35,18 @@ namespace Principios_SRP_DRY.Aplication.Services
             var (subject, body) = _formatter.OrderEmailUpdated(orderId, newEmail);
             return _sender.SendAsync(new EmailMessage(_options.FromAddress, newEmail, subject, body));
         }
+
+        public Task SendCouponAppliedAsync(string to, string code, decimal subtotal, decimal total)
+        {
+            var (subject, body) = _formatter.CouponApplied(code, subtotal, total);
+            return _sender.SendAsync(
+                new EmailMessage(
+                    _options.FromAddress,
+                    to,
+                    subject,
+                    body
+                )
+            );
+        }
     }
 }
